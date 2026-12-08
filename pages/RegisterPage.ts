@@ -35,7 +35,11 @@ export class RegisterPage {
     await this.page.goto('register.htm')
   }
 
-  async register(username: string, password: string) {
+  async register(
+    username: string,
+    password: string,
+    confirmPassword: string = password,
+  ) {
     await this.firstName.fill('Ida')
     await this.lastName.fill('Test')
     await this.street.fill('Ulica 1')
@@ -46,7 +50,7 @@ export class RegisterPage {
     await this.ssn.fill('123-45-6789')
     await this.username.fill(username)
     await this.password.fill(password)
-    await this.confirmPassword.fill(password)
+    await this.confirmPassword.fill(confirmPassword)
     await this.registerButton.click()
   }
 }
