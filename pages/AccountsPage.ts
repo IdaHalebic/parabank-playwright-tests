@@ -51,4 +51,9 @@ export class AccountsPage {
       .locator('td')
       .nth(1)
   }
+
+  async getBalance(accountId: string) {
+    const text = await this.balanceOf(accountId).textContent()
+    return parseFloat(text!.replace(/[$,]/g, ''))
+  }
 }

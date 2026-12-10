@@ -24,7 +24,7 @@ export class TransferPage {
     this.amountResult = page.locator('#amountResult')
     this.fromAccountResult = page.locator('#fromAccountIdResult')
     this.toAccountResult = page.locator('#toAccountIdResult')
-    this.errorHeading = page.getByRole('heading', { name: 'Transfer Error' })
+    this.errorHeading = page.getByRole('heading', { name: 'Error!' })
   }
 
   async goto() {
