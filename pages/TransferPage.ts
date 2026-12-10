@@ -10,6 +10,7 @@ export class TransferPage {
   readonly amountResult: Locator
   readonly fromAccountResult: Locator
   readonly toAccountResult: Locator
+  readonly errorHeading: Locator
 
   constructor(page: Page) {
     this.page = page
@@ -23,6 +24,7 @@ export class TransferPage {
     this.amountResult = page.locator('#amountResult')
     this.fromAccountResult = page.locator('#fromAccountIdResult')
     this.toAccountResult = page.locator('#toAccountIdResult')
+    this.errorHeading = page.getByRole('heading', { name: 'Transfer Error' })
   }
 
   async goto() {

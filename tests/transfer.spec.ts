@@ -26,3 +26,28 @@ test('should transfer funds between accounts', async ({
   await expect(accountsPage.balanceOf(newId)).toHaveText('$75.00')
   await expect(accountsPage.balanceOf(originalId)).toHaveText('$25.00')
 })
+
+test.fail(
+  'should not allow transfer larger than balance',
+  {
+    annotation: {
+      type: 'bug',
+      description:
+        'https://github.com/IdaHalebic/parabank-playwright-tests/issues/1',
+    },
+  },
+  async ({ twoAccounts, transferPage }) => {
+    const { originalId, newId } = twoAccounts
+
+    await transferPage.goto()
+    await transferPage.transfer('500', originalId, newId)
+    await expect(transferPage.successHeading).toBeVisible()
+
+    await test.info().attach('bug-evidence', {
+      body: await transferPage.page.screenshot(),
+      contentType: 'image/png',
+    })
+
+    await expect(transferPage.errorHeading).toBeVisible()
+  },
+)

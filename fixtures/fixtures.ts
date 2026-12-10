@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test'
+import { test as base, expect } from '@playwright/test'
 import { RegisterPage } from '../pages/RegisterPage'
 import { LoginPage } from '../pages/LoginPage'
 import { AccountsPage } from '../pages/AccountsPage'
@@ -9,12 +9,18 @@ type User = {
   password: string
 }
 
+type Accounts = {
+  originalId: string
+  newId: string
+}
+
 type MyFixtures = {
   registerPage: RegisterPage
   loginPage: LoginPage
   accountsPage: AccountsPage
   transferPage: TransferPage
   user: User
+  twoAccounts: Accounts
 }
 
 export const test = base.extend<MyFixtures>({
@@ -39,6 +45,19 @@ export const test = base.extend<MyFixtures>({
     await registerPage.goto()
     await registerPage.register(user.username, user.password)
     await use(user)
+  },
+
+  twoAccounts: async ({ user, accountsPage }, use) => {
+    await accountsPage.gotoOverview()
+    await expect(accountsPage.accountLinks).toHaveCount(1)
+    const originalId = (await accountsPage.accountLinks.first().textContent())!
+
+    await accountsPage.gotoOpenAccount()
+    await accountsPage.openNewAccount('SAVINGS')
+    await expect(accountsPage.successHeading).toBeVisible()
+    const newId = (await accountsPage.newAccountId.textContent())!
+
+    await use({ originalId, newId })
   },
 })
 
