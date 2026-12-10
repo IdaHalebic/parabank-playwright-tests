@@ -3,6 +3,7 @@ import { RegisterPage } from '../pages/RegisterPage'
 import { LoginPage } from '../pages/LoginPage'
 import { AccountsPage } from '../pages/AccountsPage'
 import { TransferPage } from '../pages/TransferPage'
+import { BillPayPage } from '../pages/BillPayPage'
 
 type User = {
   username: string
@@ -19,6 +20,7 @@ type MyFixtures = {
   loginPage: LoginPage
   accountsPage: AccountsPage
   transferPage: TransferPage
+  billPayPage: BillPayPage
   user: User
   twoAccounts: Accounts
 }
@@ -38,6 +40,10 @@ export const test = base.extend<MyFixtures>({
 
   transferPage: async ({ page }, use) => {
     await use(new TransferPage(page))
+  },
+
+  billPayPage: async ({ page }, use) => {
+    await use(new BillPayPage(page))
   },
 
   user: async ({ registerPage }, use) => {
