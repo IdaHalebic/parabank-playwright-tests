@@ -43,4 +43,12 @@ export class AccountsPage {
       .waitFor({ state: 'attached' })
     await this.openAccountButton.click()
   }
+
+  balanceOf(accountId: string) {
+    return this.page
+      .locator('#accountTable tbody tr')
+      .filter({ hasText: accountId })
+      .locator('td')
+      .nth(1)
+  }
 }

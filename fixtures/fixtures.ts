@@ -2,6 +2,7 @@ import { test as base } from '@playwright/test'
 import { RegisterPage } from '../pages/RegisterPage'
 import { LoginPage } from '../pages/LoginPage'
 import { AccountsPage } from '../pages/AccountsPage'
+import { TransferPage } from '../pages/TransferPage'
 
 type User = {
   username: string
@@ -12,6 +13,7 @@ type MyFixtures = {
   registerPage: RegisterPage
   loginPage: LoginPage
   accountsPage: AccountsPage
+  transferPage: TransferPage
   user: User
 }
 
@@ -26,6 +28,10 @@ export const test = base.extend<MyFixtures>({
 
   accountsPage: async ({ page }, use) => {
     await use(new AccountsPage(page))
+  },
+
+  transferPage: async ({ page }, use) => {
+    await use(new TransferPage(page))
   },
 
   user: async ({ registerPage }, use) => {
