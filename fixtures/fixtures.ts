@@ -4,6 +4,7 @@ import { LoginPage } from '../pages/LoginPage'
 import { AccountsPage } from '../pages/AccountsPage'
 import { TransferPage } from '../pages/TransferPage'
 import { BillPayPage } from '../pages/BillPayPage'
+import { TransactionsPage } from '../pages/TransactionsPage'
 
 type User = {
   username: string
@@ -23,6 +24,7 @@ type MyFixtures = {
   billPayPage: BillPayPage
   user: User
   twoAccounts: Accounts
+  transactionsPage: TransactionsPage
 }
 
 export const test = base.extend<MyFixtures>({
@@ -64,6 +66,10 @@ export const test = base.extend<MyFixtures>({
     const newId = (await accountsPage.newAccountId.textContent())!
 
     await use({ originalId, newId })
+  },
+
+  transactionsPage: async ({ page }, use) => {
+    await use(new TransactionsPage(page))
   },
 })
 

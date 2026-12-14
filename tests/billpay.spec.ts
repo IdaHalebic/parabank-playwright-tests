@@ -18,3 +18,23 @@ test('should show error when account numbers do not match', async ({
 
   await expect(billPayPage.accountMismatchError).toBeVisible()
 })
+
+test('should decrease balance after paying a bill', async ({
+  user,
+  billPayPage,
+  accountsPage,
+}) => {
+  await accountsPage.gotoOverview()
+  await expect(accountsPage.accountLinks).toHaveCount(1)
+  const accountId = (await accountsPage.accountLinks.first().textContent())!
+  const balanceBefore = await accountsPage.getBalance(accountId)
+
+  await billPayPage.goto()
+  await billPayPage.payBill('Electric Company', '50')
+  await expect(billPayPage.successHeading).toBeVisible()
+
+  await accountsPage.gotoOverview()
+  await expect
+    .poll(() => accountsPage.getBalance(accountId))
+    .toBe(balanceBefore - 50)
+})
