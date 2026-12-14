@@ -24,13 +24,17 @@ test('should show error when passwords do not match', async ({ page }) => {
   await expect(page.getByText('Passwords did not match.')).toBeVisible()
 })
 
-test('should show error when confirm password is empty', async ({ page }) => {
-  const registerPage = new RegisterPage(page)
-  const username = `ida${Date.now()}`
-  await registerPage.goto()
-  await registerPage.register(username, 'Test1234!', '')
+test(
+  'should show error when confirm password is empty',
+  { tag: '@smoke' },
+  async ({ page }) => {
+    const registerPage = new RegisterPage(page)
+    const username = `ida${Date.now()}`
+    await registerPage.goto()
+    await registerPage.register(username, 'Test1234!', '')
 
-  await expect(
-    page.getByText('Password confirmation is required.'),
-  ).toBeVisible()
-})
+    await expect(
+      page.getByText('Password confirmation is required.'),
+    ).toBeVisible()
+  },
+)

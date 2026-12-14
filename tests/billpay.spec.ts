@@ -1,13 +1,17 @@
 import { test, expect } from '../fixtures/fixtures'
 
-test('should pay a bill successfully', async ({ user, billPayPage }) => {
-  await billPayPage.goto()
-  await billPayPage.payBill('Electric Company', '50')
+test(
+  'should pay a bill successfully',
+  { tag: '@smoke' },
+  async ({ user, billPayPage }) => {
+    await billPayPage.goto()
+    await billPayPage.payBill('Electric Company', '50')
 
-  await expect(billPayPage.successHeading).toBeVisible()
-  await expect(billPayPage.resultPayeeName).toHaveText('Electric Company')
-  await expect(billPayPage.resultAmount).toHaveText('$50.00')
-})
+    await expect(billPayPage.successHeading).toBeVisible()
+    await expect(billPayPage.resultPayeeName).toHaveText('Electric Company')
+    await expect(billPayPage.resultAmount).toHaveText('$50.00')
+  },
+)
 
 test('should show error when account numbers do not match', async ({
   user,
