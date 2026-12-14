@@ -5,6 +5,7 @@ import { AccountsPage } from '../pages/AccountsPage'
 import { TransferPage } from '../pages/TransferPage'
 import { BillPayPage } from '../pages/BillPayPage'
 import { TransactionsPage } from '../pages/TransactionsPage'
+import { ParaBankApi } from '../api/ParaBankApi'
 
 type User = {
   username: string
@@ -22,9 +23,10 @@ type MyFixtures = {
   accountsPage: AccountsPage
   transferPage: TransferPage
   billPayPage: BillPayPage
+  transactionsPage: TransactionsPage
+  api: ParaBankApi
   user: User
   twoAccounts: Accounts
-  transactionsPage: TransactionsPage
 }
 
 export const test = base.extend<MyFixtures>({
@@ -48,6 +50,14 @@ export const test = base.extend<MyFixtures>({
     await use(new BillPayPage(page))
   },
 
+  transactionsPage: async ({ page }, use) => {
+    await use(new TransactionsPage(page))
+  },
+
+  api: async ({ request }, use) => {
+    await use(new ParaBankApi(request))
+  },
+
   user: async ({ registerPage }, use) => {
     const user = { username: `ida${Date.now()}`, password: 'Test1234!' }
     await registerPage.goto()
@@ -66,10 +76,6 @@ export const test = base.extend<MyFixtures>({
     const newId = (await accountsPage.newAccountId.textContent())!
 
     await use({ originalId, newId })
-  },
-
-  transactionsPage: async ({ page }, use) => {
-    await use(new TransactionsPage(page))
   },
 })
 
